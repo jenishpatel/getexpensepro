@@ -137,9 +137,9 @@ npm run preview
 
 ---
 
-## Deploy to Cloudflare (Free)
+## Deploy to Cloudflare Pages (Free)
 
-Cloudflare Workers Static Assets (`wrangler.jsonc`) and Cloudflare Pages include **unlimited bandwidth** on the free tier and serve [`public/_headers`](public/_headers) automatically:
+Cloudflare Pages includes **unlimited bandwidth** on the free tier and serves [`public/_headers`](public/_headers) automatically:
 
 1. Push this repository to GitHub.
 2. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
