@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Three-Layer Design Token Architecture
+   1. Primitives -> 2. Semantic -> 3. Component Tokens
+   ========================================================================== */
+:root {
+  --primitive-stone-50: #fafaf9;
+  --primitive-stone-100: #f4f4f1;
+  --primitive-stone-200: #e5e5e0;
+  --primitive-stone-500: #6e6f6a;
+  --primitive-stone-600: #52534f;
+  --primitive-stone-800: #242529;
+  --primitive-stone-900: #111214;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 140ms;
+  --duration-ui: 180ms;
+  --duration-modal: 220ms;
+  --duration-drawer: 380ms;
+
+  --bg-color: #f5f5f2;
+  --container-bg: #ffffff;
+  --card-bg: #ffffff;
+  --surface-subtle: #f8f8f6;
+  --nav-glass-bg: rgba(245, 245, 242, 0.80);
+  --text-color-primary: var(--primitive-stone-900);
+  --text-color-secondary: var(--primitive-stone-600);
+  --border-color: var(--primitive-stone-200);
+  --input-bg: #ffffff;
+  --sidebar-bg: #f0f0ec;
+  --sidebar-text: var(--primitive-stone-600);
+  --sidebar-hover-bg: rgba(17, 18, 20, 0.05);
+
+  --accent: #0f766e;
+  --accent-hover: #0d5f59;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(15, 118, 110, 0.10);
+  --accent-text: #0f766e;
+
+  --income-color: #15803d;
+  --income-soft: rgba(21, 128, 61, 0.10);
+  --expense-color: #dc2626;
+  --expense-soft: rgba(220, 38, 38, 0.10);
+  --transfer-color: #0369a1;
+  --transfer-soft: rgba(3, 105, 161, 0.10);
+  --warning-color: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.10);
+
+  --heatmap-0: #efefeb;
+  --heatmap-1: #cce7e1;
+  --heatmap-2: #76c8b6;
+  --heatmap-3: #149988;
+  --heatmap-4: #0b5d53;
+
+  --box-shadow-card: 0 1px 2px rgba(17, 18, 20, 0.03);
+  --box-shadow-modal: 0 24px 48px rgba(17, 18, 20, 0.14);
+
+  --sidebar-width: 244px;
+  --control-radius: 9px;
+  --control-height: 36px;
+}
+
+body.dark-mode {
+  --bg-color: #0b0d11;
+  --container-bg: #12151c;
+  --card-bg: #12151c;
+  --surface-subtle: #191d26;
+  --nav-glass-bg: rgba(11, 13, 17, 0.82);
+  --text-color-primary: #f4f4f5;
+  --text-color-secondary: #9ca3af;
+  --border-color: #232732;
+  --input-bg: #171b23;
+  --sidebar-bg: #0f1217;
+  --sidebar-text: #a1a1aa;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+
+  --income-color: #4ade80;
+  --income-soft: rgba(74, 222, 128, 0.14);
+  --expense-color: #f87171;
+  --expense-soft: rgba(248, 113, 113, 0.14);
+  --transfer-color: #38bdf8;
+  --transfer-soft: rgba(56, 189, 248, 0.14);
+  --warning-color: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+
+  --heatmap-0: #1b202b;
+  --heatmap-1: #143f3a;
+  --heatmap-2: #11645a;
+  --heatmap-3: #0f8a7b;
+  --heatmap-4: #2dd4bf;
+
+  --box-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 16px rgba(0, 0, 0, 0.24);
+  --box-shadow-modal: 0 24px 54px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Fintech Surface Theme Presets (Light + Dark)
+   ========================================================================== */
+body[data-surface='paper'] {
+  --bg-color: #faf8f5;
+  --card-bg: #ffffff;
+  --surface-subtle: #f5f2eb;
+  --sidebar-bg: #f2efe9;
+  --border-color: #e6e2d8;
+  --nav-glass-bg: rgba(250, 248, 245, 0.84);
+  --text-color-primary: #1c1917;
+  --text-color-secondary: #57534e;
+}
+
+body.dark-mode[data-surface='paper'] {
+  --bg-color: #111311;
+  --card-bg: #171a17;
+  --surface-subtle: #1f241f;
+  --sidebar-bg: #131613;
+  --border-color: #272d27;
+  --nav-glass-bg: rgba(17, 19, 17, 0.84);
+  --text-color-primary: #ededec;
+  --text-color-secondary: #9ca3af;
+}
+
+body[data-surface='mercury'] {
+  --bg-color: #f6f7fb;
+  --card-bg: #ffffff;
+  --surface-subtle: #eef0f7;
+  --sidebar-bg: #edeff7;
+  --border-color: #dfe3ee;
+  --nav-glass-bg: rgba(246, 247, 251, 0.84);
+  --text-color-primary: #141625;
+  --text-color-secondary: #525870;
+}
+
+body.dark-mode[data-surface='mercury'] {
+  --bg-color: #11121a;
+  --card-bg: #181a24;
+  --surface-subtle: #222534;
+  --sidebar-bg: #0e1017;
+  --border-color: #272b3b;
+  --nav-glass-bg: rgba(17, 18, 26, 0.84);
+  --text-color-primary: #ededf3;
+  --text-color-secondary: #9aa0b8;
+  --input-bg: #141620;
+}
+
+body[data-surface='copilot'] {
+  --bg-color: #f4f5f6;
+  --card-bg: #ffffff;
+  --surface-subtle: #eceef0;
+  --sidebar-bg: #ebedef;
+  --border-color: #dfe2e6;
+  --nav-glass-bg: rgba(244, 245, 246, 0.84);
+  --text-color-primary: #111315;
+  --text-color-secondary: #525866;
+}
+
+body.dark-mode[data-surface='copilot'] {
+  --bg-color: #09090b;
+  --card-bg: #141418;
+  --surface-subtle: #1e1e24;
+  --sidebar-bg: #0c0c0f;
+  --border-color: #27272e;
+  --nav-glass-bg: rgba(9, 9, 11, 0.84);
+  --text-color-primary: #f1f2f4;
+  --text-color-secondary: #9ea3ae;
+  --input-bg: #111115;
+}
+
+body[data-surface='cloud'] {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --sidebar-bg: #f1f5f9;
+  --border-color: #e2e8f0;
+  --nav-glass-bg: rgba(248, 250, 252, 0.86);
+  --text-color-primary: #0f172a;
+  --text-color-secondary: #475569;
+}
+
+body.dark-mode[data-surface='cloud'] {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --surface-subtle: #263449;
+  --sidebar-bg: #0b1120;
+  --border-color: #334155;
+  --nav-glass-bg: rgba(15, 23, 42, 0.86);
+  --text-color-primary: #f1f5f9;
+  --text-color-secondary: #94a3b8;
+  --input-bg: #162033;
+}

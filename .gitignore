@@ -1,0 +1,19 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Editor, OS & tool scratch directories
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.playwright-mcp/
+*.log

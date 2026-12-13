@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getexpensepro.pages.dev/sitemap.xml
