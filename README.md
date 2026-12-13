@@ -11,7 +11,7 @@ Built with **React 19**, **TypeScript**, and **Vite** — all transactions, budg
 [![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vite.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE.txt)
 
-[Live App](https://getexpensepro.jenishdobariya108.workers.dev) · [Features](#features) · [Architecture](#zero-server-architecture) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Deploy to Cloudflare](#deploy-to-cloudflare-free)
+[Live App](https://getexpensepro.pages.dev) · [Features](#features) · [Architecture](#zero-server-architecture) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Deploy to Cloudflare Pages](#deploy-to-cloudflare-pages-free)
 
 </div>
 
@@ -132,7 +132,7 @@ npm run preview
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `VITE_SITE_URL` | `https://getexpensepro.jenishdobariya108.workers.dev` | Canonical URL used across site configuration |
+| `VITE_SITE_URL` | `https://getexpensepro.pages.dev` | Canonical URL used across site configuration |
 | `VITE_CONTACT_EMAIL` | *(optional / blank)* | Optional email shown in **About & Contact** alongside GitHub Issues |
 
 ---
