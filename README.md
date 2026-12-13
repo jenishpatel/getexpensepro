@@ -133,7 +133,7 @@ npm run preview
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
 | `VITE_SITE_URL` | `https://getexpensepro.pages.dev` | Canonical URL used across site configuration |
-| `VITE_CONTACT_EMAIL` | `support@getexpensepro.com` | Contact / privacy inquiry email shown in **About & Contact** |
+| `VITE_CONTACT_EMAIL` | *(optional / blank)* | Optional email shown in **About & Contact** alongside GitHub Issues |
 
 ---
 

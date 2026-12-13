@@ -187,9 +187,19 @@ export const LegalDocsView: React.FC<LegalDocsViewProps> = ({
 
             <h2>Contact &amp; Privacy Inquiries</h2>
             <p>
-              For bug reports, accessibility feedback, GDPR/CCPA requests, or India DPDP Grievance Officer communication, email{' '}
-              <a href={`mailto:${PUBLIC_SITE_CONFIG.contactEmail}`}>
-                {PUBLIC_SITE_CONFIG.contactEmail}
+              For bug reports, accessibility feedback, GDPR/CCPA requests, or India DPDP inquiries,{' '}
+              {PUBLIC_SITE_CONFIG.contactEmail ? (
+                <>
+                  email{' '}
+                  <a href={`mailto:${PUBLIC_SITE_CONFIG.contactEmail}`}>
+                    {PUBLIC_SITE_CONFIG.contactEmail}
+                  </a>{' '}
+                  or{' '}
+                </>
+              ) : null}
+              open a thread on{' '}
+              <a href={PUBLIC_SITE_CONFIG.issuesUrl} target="_blank" rel="noopener noreferrer">
+                GitHub Issues
               </a>
               . You can also launch the app immediately with no account required.
             </p>

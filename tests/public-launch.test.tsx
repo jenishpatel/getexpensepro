@@ -89,6 +89,11 @@ test('LegalDocsView covers ad-free Privacy, India/Global terms, and About via Ra
 
   pressTab(screen.getByRole('tab', { name: /About & Contact/i }));
   expect(screen.getByRole('heading', { name: /About & Contact/i })).toBeInTheDocument();
+  expect(screen.queryByText(/support@getexpensepro\.com/i)).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /GitHub Issues/i })).toHaveAttribute(
+    'href',
+    'https://github.com/jenishpatel/getexpensepro/issues'
+  );
 });
 
 test('Demo mode lets user return to landing page or clear demo to start real ledger', async () => {
