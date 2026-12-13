@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://getexpensepro.pages.dev/sitemap.xml
+Sitemap: https://getexpensepro.jenishdobariya108.workers.dev/sitemap.xml

@@ -11,7 +11,7 @@ Built with **React 19**, **TypeScript**, and **Vite** — all transactions, budg
 [![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vite.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE.txt)
 
-[Features](#features) · [Architecture](#zero-server-architecture) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Deploy to Cloudflare Pages](#deploy-to-cloudflare-pages-free)
+[Live App](https://getexpensepro.jenishdobariya108.workers.dev) · [Features](#features) · [Architecture](#zero-server-architecture) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Deploy to Cloudflare](#deploy-to-cloudflare-free)
 
 </div>
 
@@ -132,14 +132,14 @@ npm run preview
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `VITE_SITE_URL` | `https://getexpensepro.pages.dev` | Canonical URL used across site configuration |
+| `VITE_SITE_URL` | `https://getexpensepro.jenishdobariya108.workers.dev` | Canonical URL used across site configuration |
 | `VITE_CONTACT_EMAIL` | *(optional / blank)* | Optional email shown in **About & Contact** alongside GitHub Issues |
 
 ---
 
-## Deploy to Cloudflare Pages (Free)
+## Deploy to Cloudflare (Free)
 
-Cloudflare Pages includes **unlimited bandwidth** on the free tier and respects [`public/_headers`](public/_headers) automatically:
+Cloudflare Workers Static Assets (`wrangler.jsonc`) and Cloudflare Pages include **unlimited bandwidth** on the free tier and serve [`public/_headers`](public/_headers) automatically:
 
 1. Push this repository to GitHub.
 2. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
