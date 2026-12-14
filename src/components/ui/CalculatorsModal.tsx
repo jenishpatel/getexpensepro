@@ -101,7 +101,7 @@ export const CalculatorsModal: React.FC<CalculatorsModalProps> = ({ open, onOpen
       title={t('calculatorsTitle', 'Calculators & Planners')}
       maxWidth={560}
     >
-      <div className="analytics-subtabs" style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: 16 }}>
+      <div className="analytics-subtabs calc-tabs-grid" style={{ marginBottom: 16 }}>
         {tabs.map(({ id, label, Icon }) => {
           const active = tab === id;
           return (

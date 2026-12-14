@@ -382,21 +382,24 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
       <Drawer.Portal>
         <Drawer.Overlay className="vaul-overlay" />
         <Drawer.Content className="vaul-drawer-content" aria-describedby={undefined}>
-          <div className="vaul-handle" aria-hidden="true" />
-          <div className="vaul-header">
-            <Drawer.Title style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>{title}</Drawer.Title>
-            <button
-              type="button"
-              className="modal-close-btn static-close"
-              aria-label="Close drawer"
-              onClick={() => onOpenChange(false)}
-            >
-              <X size={16} strokeWidth={1.8} />
-            </button>
+          <div className="vaul-header-wrap">
+            <div className="vaul-handle" aria-hidden="true" />
+            <div className="vaul-header">
+              <Drawer.Title style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>{title}</Drawer.Title>
+              <button
+                type="button"
+                className="modal-close-btn static-close"
+                aria-label="Close drawer"
+                onClick={() => onOpenChange(false)}
+              >
+                <X size={16} strokeWidth={1.8} />
+              </button>
+            </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="form-group" style={{ gap: 12 }}>
-            {error && <div className="error-message show">{error}</div>}
+          <form onSubmit={handleSubmit} className="vaul-form-shell">
+            <div className="vaul-scroll-body" data-vaul-no-drag="">
+              {error && <div className="error-message show">{error}</div>}
 
             <div className="analytics-subtabs" style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)' }}>
               {(['expense', 'income', 'transfer'] as TransactionType[])
@@ -556,7 +559,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
 
             {type === 'expense' && !editingRule && (
               <div className="split-section">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                   <span className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <SplitSquareVertical size={15} strokeWidth={1.9} />
                     <span>{t('splitCategoriesLabel', 'Split across categories')}</span>
@@ -632,7 +635,7 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
 
             {type === 'expense' && !editingRule && (
               <div className="split-section">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                   <span className="form-label">{t('iouLabel', 'Shared IOU / Reimbursable')}</span>
                   <button
                     type="button"
@@ -767,8 +770,9 @@ export const TransactionDrawer: React.FC<TransactionDrawerProps> = ({
                 )}
               </div>
             )}
+            </div>
 
-            <div className="btn-modal-group">
+            <div className="vaul-footer-bar">
               <button type="button" className="btn" onClick={() => onOpenChange(false)}>
                 {t('cancelBtn', 'Cancel')}
               </button>
